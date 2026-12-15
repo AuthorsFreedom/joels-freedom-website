@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { RECENT_STORIES } from "../data/stories";
+import "../styles/global.css";
+---
+
+<BaseLayout title="Short Stories — Joel's Freedom">
+  <main class="stories-page">
+    <div class="stories-vline" aria-hidden="true"></div>
+    <header>
+      <a href="/#stories" class="back-link">
+        ← Back to Panels
+      </a>
+    </header>
+
+    <section class="stories-container">
+      <h1 class="stories-heading">SHORT STORIES</h1>
+      <div class="stories-rule"></div>
+
+      <ul class="story-list">
+        {RECENT_STORIES.map((story) => (
+          <li id={story.slug} class="story-card">
+            <div class="story-meta">
+              <span class="story-num">{story.number}</span>
+              <span>{story.readTime}</span>
+              {story.hasAudio && <span class="story-audio">AUDIO</span>}
+            </div>
+            <h2 class="story-title">{story.title}</h2>
+            <p class="story-excerpt">{story.excerpt}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <footer class="stories-footer">
+      <a href="/datenschutz">Datenschutz</a>
+      <span>/</span>
+      <a href="/impressum">Impressum</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .stories-page {
+    min-height: 100dvh;
+    background: #000000;
+    color: #ffffff;
+    padding: 3rem clamp(2.5rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .stories-vline {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: var(--chrome-line-x);
+    width: 1px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .back-link {
+    color: #cbcbcb;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .back-link:hover {
+    color: var(--color-highlight);
+  }
+  .stories-container {
+    margin: 4rem 0 auto;
+    max-width: 820px;
+  }
+  .stories-heading {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--color-highlight);
+    line-height: 0.9;
+  }
+  .stories-rule {
+    height: 1px;
+    background: var(--color-red);
+    margin: 1rem 0 3rem;
+  }
+  .story-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .story-card {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 2rem;
+  }
+  .story-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #999999;
+    margin-bottom: 0.5rem;
+  }
+  .story-num {
+    color: var(--color-red);
+  }
+  .story-audio {
+    color: var(--color-highlight);
+  }
+  .story-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    margin-bottom: 0.65rem;
+  }
+  .story-excerpt {
+    font-weight: 300;
+    color: #cbcbcb;
+    line-height: 1.6;
+  }
+  .stories-footer {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .stories-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .stories-footer a:hover {
+    color: var(--color-highlight);
+  }
+</style>
