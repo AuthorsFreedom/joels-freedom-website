@@ -19,23 +19,106 @@
     padding: 0;
 }
 
-html,
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
     background-color: var(--color-bg-light);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-.home-locked {
+/* Lock home viewport so wheel/touch gestures drive the horizontal panel stage cleanly */
+body.is-home {
+    height: 100%;
+    height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
-    height: 100dvh;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-/* --- PERSISTENT CHROME (NEVER MOVES) --- */
+body.is-home::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==========================================================================
+   HORIZONTAL SLIDE STAGE
+   ========================================================================== */
+
+.panel-scroll-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.panel-sticky-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.panel-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.panel-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+    box-shadow: none;
+}
+
+.panel-layer-start {
+    background-color: var(--color-bg-light);
+}
+
+.panel-layer-about {
+    background-color: var(--color-bg-dark);
+}
+
+.panel-layer-stories {
+    background-color: var(--color-bg-dark);
+}
+
+.panel-layer-books {
+    background-color: var(--color-bg-light);
+}
+
+.panel-layer-codex {
+    background-color: var(--color-bg-dark);
+}
+
+.panel-inner {
+    width: 100%;
+    height: 100%;
+    padding: clamp(3rem, 7vh, 5.5rem) clamp(3rem, 6vw, 6.5rem) calc(var(--chrome-line-bottom) + 2.5rem);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   PERSISTENT CHROME (STATIONARY OVER ALL PANELS)
+   ========================================================================== */
+
 .chrome-overlay {
     position: fixed;
     inset: 0;
@@ -105,7 +188,9 @@ body {
     text-transform: uppercase;
     cursor: pointer;
     padding: 2px 0;
-    transition: color 0.35s ease, opacity 0.2s ease;
+    transition:
+        color 0.35s ease,
+        opacity 0.2s ease;
 }
 
 .chrome-scroll-label:hover {
@@ -161,7 +246,10 @@ body {
     width: 16px;
     background-color: var(--chrome-line);
     opacity: 0.4;
-    transition: width 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+    transition:
+        width 0.3s ease,
+        background-color 0.3s ease,
+        opacity 0.3s ease;
 }
 
 .chrome-step-btn.is-active .chrome-step-line {
@@ -201,7 +289,10 @@ body {
     opacity: 0.5;
 }
 
-/* --- SLIDE-OUT NAVIGATION DRAWER --- */
+/* ==========================================================================
+   SLIDE-OUT NAVIGATION DRAWER
+   ========================================================================== */
+
 .nav-drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -239,7 +330,9 @@ body {
     text-transform: uppercase;
     padding: 8px 16px;
     cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
 .nav-drawer-close:hover {
@@ -279,7 +372,9 @@ body {
     text-decoration: none;
     cursor: pointer;
     text-align: left;
-    transition: color 0.2s ease, transform 0.25s ease;
+    transition:
+        color 0.2s ease,
+        transform 0.25s ease;
 }
 
 .nav-drawer-link:hover,
@@ -288,34 +383,10 @@ body {
     transform: translateX(12px);
 }
 
-/* --- SLIDE-OVER PANEL STAGE --- */
-.panel-stage {
-    position: relative;
-    width: 100vw;
-    height: 100dvh;
-    overflow: hidden;
-    touch-action: none;
-}
+/* ==========================================================================
+   PANEL 1: START
+   ========================================================================== */
 
-.panel-layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    will-change: transform;
-    box-shadow: -24px 0 60px rgba(0, 0, 0, 0.35);
-}
-
-.panel-inner {
-    width: 100%;
-    height: 100%;
-    padding: clamp(3rem, 7vh, 5.5rem) clamp(3rem, 6vw, 6.5rem) calc(var(--chrome-line-bottom) + 2.5rem);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-}
-
-/* --- PANEL 1: START --- */
 .panel-start {
     background-color: var(--color-bg-light);
     color: #000000;
@@ -379,7 +450,10 @@ body {
     text-transform: uppercase;
 }
 
-/* --- PANEL 2: ABOUT --- */
+/* ==========================================================================
+   PANEL 2: ABOUT
+   ========================================================================== */
+
 .panel-about {
     background-color: var(--color-bg-dark);
     color: #ffffff;
@@ -446,7 +520,10 @@ body {
     letter-spacing: 0.04em;
 }
 
-/* --- PANEL 3: SHORT STORIES --- */
+/* ==========================================================================
+   PANEL 3: SHORT STORIES
+   ========================================================================== */
+
 .panel-stories {
     background-color: var(--color-bg-dark);
     color: #ffffff;
@@ -553,7 +630,10 @@ body {
     font-size: 0.68rem;
 }
 
-/* --- PANEL 4: BOOKS --- */
+/* ==========================================================================
+   PANEL 4: BOOKS
+   ========================================================================== */
+
 .panel-books {
     background-color: var(--color-bg-light);
     color: #000000;
@@ -593,7 +673,10 @@ body {
     color: #000000;
 }
 
-/* --- PANEL 5: THE CODEX --- */
+/* ==========================================================================
+   PANEL 5: THE CODEX
+   ========================================================================== */
+
 .panel-codex {
     background-color: var(--color-bg-dark);
     color: #ffffff;
@@ -609,7 +692,9 @@ body {
     height: auto;
     pointer-events: none;
     opacity: 0.14;
-    transition: opacity 0.4s ease, transform 0.6s ease;
+    transition:
+        opacity 0.4s ease,
+        transform 0.6s ease;
 }
 
 .codex-center {
@@ -670,13 +755,17 @@ body {
     z-index: 2;
 }
 
-/* --- RESPONSIVE ADJUSTMENTS --- */
+/* ==========================================================================
+   RESPONSIVE LAYOUT
+   ========================================================================== */
+
 @media (max-width: 860px) {
     .about-grid {
         grid-template-columns: 1fr;
         grid-template-rows: auto auto auto;
         gap: 1.25rem;
         overflow-y: auto;
+        touch-action: pan-y;
         padding-top: 2rem;
     }
 
@@ -711,7 +800,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
 
-    .panel-layer,
     .chrome-overlay,
     .chrome-vline,
     .chrome-hline {

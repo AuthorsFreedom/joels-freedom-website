@@ -2,13 +2,13 @@
 interface Props {
   title?: string;
   description?: string;
-  lockViewport?: boolean;
+  isHome?: boolean;
 }
 
 const {
   title = "Joel's Freedom — Stories of Quiet and Distant Horizons",
   description = "Short stories, books, and worldbuilding codex by Joel Storr.",
-  lockViewport = false,
+  isHome = false,
 } = Astro.props;
 ---
 
@@ -24,7 +24,6 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
 
-    <!-- Bodoni Moda & Montserrat from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +31,7 @@ const {
       rel="stylesheet"
     />
   </head>
-  <body class={lockViewport ? "home-locked" : ""}>
+  <body class={isHome ? "is-home" : ""}>
     <slot />
   </body>
 </html>
